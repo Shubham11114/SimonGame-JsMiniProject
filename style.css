@@ -1,36 +1,142 @@
-body{
-    text-align: center;
-}
-.btn{
-    width: 200px;
-    height: 200px;
-    border: 10px solid black;
-    border-radius: 20%;
-    margin: 2rem;
-}
-.btn-container{
-    display: flex;
-    justify-content: center ;
+:root {
+    --bg-color: #121212;
+    --text-color: #fdfdfd;
+    --font-main: 'Outfit', sans-serif;
     
+    --color-red: #ff3366;
+    --color-yellow: #ffcc00;
+    --color-green: #00ff66;
+    --color-purple: #9933ff;
+    
+    --glow-red: 0 0 20px #ff3366;
+    --glow-yellow: 0 0 20px #ffcc00;
+    --glow-green: 0 0 20px #00ff66;
+    --glow-purple: 0 0 20px #9933ff;
 }
-.red{
-    background-color: red;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent; /* Remove mobile tap highlight */
 }
-.yellow{
-    background-color: rgb(224, 240, 0);
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    overflow: hidden;
+    transition: background-color 0.2s ease;
 }
-.green{
-    background-color: green;
+
+.game-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+    padding: 1rem;
+    width: 100%;
+    max-width: 600px;
+    z-index: 10;
 }
-.purple{
-    background-color: purple;
+
+header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
 }
-.btnFlash{
-    background-color: white;
+
+h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
 }
-.userFlash{
-    background-color: black;
+
+h2 {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: #aaaaaa;
+    line-height: 1.5;
 }
+
+.score-board {
+    margin-top: 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #888;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    display: inline-block;
+    align-self: center;
+}
+
+.game-board {
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 50%;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255,255,255,0.02);
+}
+
+.btn-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    background-color: #1a1a1a;
+    padding: 0.8rem;
+    border-radius: 50%;
+    width: 320px;
+    height: 320px;
+}
+
+.btn {
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    opacity: 0.6; /* Dim state */
+    border: 4px solid #1a1a1a;
+}
+
+/* Creating the classic Simon shape by rounding outer corners of each button */
+#red { border-top-left-radius: 100%; background-color: var(--color-red); }
+#yellow { border-top-right-radius: 100%; background-color: var(--color-yellow); }
+#green { border-bottom-left-radius: 100%; background-color: var(--color-green); }
+#purple { border-bottom-right-radius: 100%; background-color: var(--color-purple); }
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+/* Dynamic Flashes */
+.gameFlash#red, .userFlash#red { background-color: #fff; box-shadow: var(--glow-red); opacity: 1; border-color: var(--color-red); }
+.gameFlash#yellow, .userFlash#yellow { background-color: #fff; box-shadow: var(--glow-yellow); opacity: 1; border-color: var(--color-yellow); }
+.gameFlash#green, .userFlash#green { background-color: #fff; box-shadow: var(--glow-green); opacity: 1; border-color: var(--color-green); }
+.gameFlash#purple, .userFlash#purple { background-color: #fff; box-shadow: var(--glow-purple); opacity: 1; border-color: var(--color-purple); }
+
 .warning {
-    background-color: red;
+    background-color: #ff1111;
+}
+
+@media (max-width: 400px) {
+    h1 {
+        font-size: 2.2rem;
+    }
+    h2 {
+        font-size: 1rem;
+    }
+    .btn-container {
+        width: 260px;
+        height: 260px;
+    }
+    .game-board {
+        padding: 0.8rem;
+    }
 }
